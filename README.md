@@ -164,6 +164,12 @@ The default target is production, so the config keeps the load low: three worker
 CI and none locally. Link checks use `HEAD` requests, one at a time. Please keep new specs to the
 pages already listed in `e2e/routes.ts` where possible rather than crawling.
 
+## ci
+
+`.github/workflows/checks.yml` runs the Biome checks, the type check and `playwright test --list`
+on every push and pull request. The live suite runs on demand from the Actions tab
+(`workflow_dispatch`) on desktop Chromium and uploads the HTML report as an artifact.
+
 ## license
 
 MIT, see [LICENSE](LICENSE).
